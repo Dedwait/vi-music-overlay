@@ -1,0 +1,6 @@
+# test renders (the readme picture is kept)
+*.png
+!images/*.png
+
+# logs
+*.log

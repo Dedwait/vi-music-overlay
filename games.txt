@@ -1,0 +1,16 @@
+# Games the overlay watches for, one process name per line, without ".exe".
+#
+# To support a new build, add its process name on its own line and restart the
+# helper (quit it from the tray, then start spotify-dj.cmd or vlc-mode.cmd).
+# Blank lines and anything after a '#' are ignored, so a line can carry a note.
+#
+# The panel and the pause-on-exit both follow whichever name here is running.
+# -GameProcess is a one-off override that replaces this file, e.g. -GameProcess cnf
+
+larp        # the LARP build
+victory     # the Xiaohu build
+cnf         # the CNF build
+HeroesOfTheStorm_x64   # Heroes of the Storm (the 64-bit game client, the window you see)
+HeroesOfTheStorm       # Heroes of the Storm (32-bit client / launcher window)
+Diablo IV   # Diablo IV (the game window, not Battle.net.exe). The space in the name is fine.
+vodka       # VODKA build, D:\Vodka (the game itself, not vodka-launcher.exe)
