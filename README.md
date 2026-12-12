@@ -109,7 +109,6 @@ window can be added by name.
    | --- | --- |
    | `Some Game.exe` | `SomeGame` |
    | `Another Game.exe` | `Another Game` |
-   | `Cyberpunk 2077.exe` | `Cyberpunk2077` |
 
    In the **Processes** tab, the row whose window title is the game's title is the
    one the panel would be measured against.
@@ -117,7 +116,7 @@ window can be added by name.
    blank lines and anything after `#` are ignored, so a line can carry a note:
 
    ```
-   Cyberpunk2077     # Cyberpunk 2077
+   SomeGame          # Some Game
    ```
 3. **Restart the helper.** Right-click the tray icon → Exit, then run
    `spotify-dj.cmd` (or `vlc-mode.cmd`). Only one copy can run, so starting another
