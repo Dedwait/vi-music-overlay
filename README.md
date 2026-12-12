@@ -9,7 +9,7 @@ See [The three players](#the-three-players).
 Basic controls work on your controller or keyboard, black background can be toggled
 transparent, be sure to turn off your in game radio and rock out!
 
-It already watches the LARP, Xiaohu and CNF builds, the VODKA build, Heroes of the Storm and Diablo IV; to follow your own
+It already watches the LARP, Xiaohu, CNF and VODKA builds; to follow your own
 game, add one line to `games.txt` — see
 [Following your own game](#following-your-own-game).
 
@@ -47,9 +47,7 @@ separate layered window that Windows ignores for mouse and focus.
 - Any PC game with a window — name its process in `games.txt`, see
   [Following your own game](#following-your-own-game). Watched out of the box:
   `larp.exe` (the LARP build), `victory.exe` (the Xiaohu build), `cnf.exe` (the CNF
-  build), VODKA (`vodka`, the `vodka.exe` in `D:\Vodka`, not its launcher), Heroes of
-  the Storm (`HeroesOfTheStorm_x64`) and Diablo IV (`Diablo IV`, a name with a space
-  in it).
+  build) and VODKA (`vodka`, the `vodka.exe` in `D:\Vodka`, not its launcher).
 - Nothing else to install by hand: a player that is missing is downloaded for you
   (see [What it downloads for you](#what-it-downloads-for-you)), and the small
   `nowplaying.exe` that reads album art and exact titles ships beside the scripts.
@@ -109,9 +107,9 @@ window can be added by name.
 
    | On disk | The running process to name |
    | --- | --- |
-   | `Heroes of the Storm.exe` | `HeroesOfTheStorm_x64` |
+   | `Some Game.exe` | `SomeGame` |
+   | `Another Game.exe` | `Another Game` |
    | `Cyberpunk 2077.exe` | `Cyberpunk2077` |
-   | `Diablo IV.exe` | `Diablo IV` |
 
    In the **Processes** tab, the row whose window title is the game's title is the
    one the panel would be measured against.
@@ -193,7 +191,7 @@ takes a few seconds:
 The spot is written to `%LOCALAPPDATA%\VIMusicOverlay\overlay-positions.txt` as you
 nudge it — one row per game, keyed by its process name (the same name you put in
 `games.txt`), plus a `default` row for the times no game is running. So each game
-keeps its own corner: nudge it once over Heroes of the Storm and once over another
+keeps its own corner: nudge it once over one game and once over another
 game, and each comes back to where you left it. A game with no row yet starts from
 `default`, and with neither row it uses the switches below. Delete the file to go
 back to 290 pixels in and 4 down everywhere.
