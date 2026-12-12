@@ -2,8 +2,8 @@
 
 An overlay music player for PC games. It was built for the LARP, Xiaohu and CNF
 builds — and it works with any game you can name a process for. Pulls music and
-cover art from one of three players on Windows: Spotify, VLC, or the Windows media
-session — which covers a YouTube Music tab in a browser and Windows Media Player.
+cover art from one of three players on Windows: Spotify, VLC, or a YouTube Music tab
+in a browser — the last one follows Windows Media Player too.
 See [The three players](#the-three-players).
 
 Basic controls work on your controller or keyboard, black background can be toggled
@@ -40,11 +40,10 @@ separate layered window that Windows ignores for mouse and focus.
 ## Requirements
 
 - Windows 10 or 11, PowerShell 5.1 (the one built into Windows).
-- The Spotify desktop app (the overlay reads the Windows media session), VLC
+- The Spotify desktop app (the overlay reads the session it publishes), VLC
   media player — see [Using VLC instead](#using-vlc-instead-of-spotify) — or nothing
-  at all: `-Player session` follows whatever Windows lists as the current media
-  session, which covers a YouTube Music tab in Chrome or Edge and Windows Media
-  Player. See [YouTube Music, or Windows Media Player](#youtube-music-or-windows-media-player).
+  at all: `-Player session` follows a YouTube Music tab in Chrome or Edge, and
+  Windows Media Player too. See [YouTube Music, or Windows Media Player](#youtube-music-or-windows-media-player).
 - Any PC game with a window — name its process in `games.txt`, see
   [Following your own game](#following-your-own-game). Watched out of the box:
   `larp.exe` (the LARP build), `victory.exe` (the Xiaohu build), `cnf.exe` (the CNF
@@ -250,7 +249,7 @@ of them never play at once.
 
 ## Using VLC instead of Spotify
 
-Desktop VLC publishes **no** Windows media session, so there is nothing for the
+Desktop VLC publishes **no** media session at all, so there is nothing for the
 overlay to read from the system. VLC is driven through its own HTTP interface
 instead, which also carries title, artist and artwork.
 
@@ -280,9 +279,9 @@ following, so relaunching in the other mode does not leave two sound sources.
 
 ## YouTube Music, or Windows Media Player
 
-Spotify and VLC each have their own way in. Everything else — a YouTube Music tab
-in Chrome or Edge, Windows Media Player, other players — publishes the same Windows
-media session, so one mode follows all of them: **session mode**.
+Spotify and VLC each have their own way in. Everything else — a YouTube
+Music tab in Chrome or Edge, Windows Media Player, other players — publishes a
+session in the same way, so one mode follows all of them: **session mode**.
 
 ```bat
 session-mode.cmd
@@ -345,7 +344,7 @@ that nothing matched — no cover is shown rather than a wrong one.
 | `-OverlayRight 290` | Distance in pixels from the game window's right edge, so the panel clears the cash-on-hand meter. |
 | `-OverlayTop 26` | Distance in pixels from the top edge. |
 | `-Player vlc` | Drive VLC through its HTTP interface instead of Spotify. |
-| `-Player session` | Follow the current Windows media session: a browser tab, Windows Media Player, anything that publishes one. |
+| `-Player session` | Follow the current session: a YouTube Music tab, Windows Media Player, anything that publishes one. |
 | `-SessionUrl https://music.youtube.com` | Session mode: the page to open when a game starts with nothing playing. |
 | `-VlcPort 8080`, `-VlcPassword vimusic` | Where VLC's web interface is listening. |
 | `-NoAutoInstall` | Do not download a player that is missing; log which one it is instead. |
@@ -372,7 +371,7 @@ Log: `..\logs\spotify-dj.log` relative to the script folder.
 | `session-mode.cmd` | Launcher for session mode: a browser tab or Windows Media Player. |
 | `neon-speaker.cs` | The neon sunset sign control, drawn with GDI+. |
 | `neon-text.cs` | The purple neon track text control. |
-| `nowplaying.cs` | Reads title / artist / status / thumbnail from the Windows media session. |
+| `nowplaying.cs` | Reads title / artist / status / thumbnail from the current session. |
 | `build-nowplaying.cmd` | Compiles `nowplaying.exe` with `csc.exe` (needs the Windows SDK). |
 | `nowplaying.exe` | The built helper; ship it beside the scripts. |
 
@@ -384,7 +383,7 @@ Log: `..\logs\spotify-dj.log` relative to the script folder.
   A full session walk costs ~40 ms, which would stutter the animation, so a
   background thread samples it about twice a second and the paint loop just reads
   a number. Transport keys nudge the watcher for an immediate re-read.
-- Track, artist and cover come from the Windows media session through
+- Track, artist and cover come from the current session through
   `nowplaying.exe` — PowerShell 5.1 cannot cast the WinRT stream objects, so the
   small C# helper does it and writes the thumbnail to a temp PNG. In VLC mode the
   same fields come from `/requests/status.json` and cover art from `/art`, which

@@ -6,7 +6,7 @@ param(
     # works as before. games.txt beside this script adds more without an edit here.
     [string[]]$GameProcess = @('larp', 'victory', 'cnf'),
     [string]$PlayerProcess = 'spotify',
-    # session follows whatever the Windows media session calls current, so a
+    # session follows whatever the browser tab or player calls current, so a
     # YouTube Music tab in Chrome or Edge and Windows Media Player both work
     [ValidateSet('spotify', 'vlc', 'session')]
     [string]$Player = 'spotify',
@@ -34,8 +34,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-# Which player the overlay drives. Spotify is read through the Windows media
-# session; desktop VLC publishes no media session at all, so it is read through
+# Which player the overlay drives. Spotify is read through the session it
+# publishes; desktop VLC publishes no session at all, so it is read through
 # its own HTTP interface instead (start VLC with --extraintf http).
 if ($Player -eq 'vlc' -and -not $PSBoundParameters.ContainsKey('PlayerProcess')) { $PlayerProcess = 'vlc' }
 # session mode has no fixed app: the media keys go global, and -PlayerProcess only
@@ -682,7 +682,7 @@ function Test-GameForeground {
 # keep a fast, cheap view of the player's audio state for the animation
 [AudioPeek]::Watch($PlayerProcess)
 
-# Track text and cover art come from the Windows media session through nowplaying.exe
+# Track text and cover art come from the current session through nowplaying.exe
 # (built next to this script); if that binary is missing we fall back to the window title.
 $npExe = Join-Path $PSScriptRoot 'nowplaying.exe'
 $script:coverPath = Join-Path $env:TEMP 'spotify-dj-cover.png'
@@ -860,7 +860,7 @@ function Get-VlcExe {
 # Is the player on this machine at all? A start of it is not tried: this only
 # looks for the app and for what the app leaves behind when it is installed.
 function Test-PlayerInstalled([string]$Kind) {
-    # session mode reads the Windows media session, so a browser or Windows Media
+    # session mode reads the current session, so a browser or Windows Media
     # Player is all it needs and both are already on Windows
     if ($Kind -eq 'session') { return $true }
     if ($Kind -eq 'vlc') { return [bool](Get-VlcExe) }
@@ -1128,7 +1128,7 @@ function Get-VlcStatus {
 }
 
 # Spotify's playback status on its own, whatever player we are following
-# nowplaying.exe reads the Windows media session. When nothing is playing at all
+# nowplaying.exe reads the current session. When nothing is playing at all
 # it can sit there without answering, so the helper must never wait on it for
 # ever: give it a deadline, take it down when it misses, and carry on as if there
 # were no session. Without this the whole app froze at startup whenever the
@@ -1179,7 +1179,7 @@ function Get-SpotifyStatus {
     return $null
 }
 
-# The Windows media session with no app filter: whatever Windows calls current.
+# The current session with no app filter: whatever Windows calls current.
 # A YouTube Music tab in Chrome or Edge publishes one, and so does Windows Media
 # Player, so one read covers both.
 function Get-SessionStatus {
@@ -1365,7 +1365,7 @@ if ($Status -or $TestControls) {
     $track = Get-Track
     $label = @{ -1 = 'not found'; 0 = 'paused'; 1 = 'playing'; 2 = 'closing' }
     "game '$($script:gameNames)': " + $(if ($game) { 'running (pid ' + $game.Id + ')' } else { 'not running' })
-    "player '$($(if ($PlayerProcess) { $PlayerProcess } else { 'the Windows media session' }))' via $($script:playerKind): " + $label[$ps]
+    "player '$($(if ($PlayerProcess) { $PlayerProcess } else { 'YouTube Music' }))' via $($script:playerKind): " + $label[$ps]
     'track: ' + $(if ($track) { $track } else { '(none)' }) + $(if ($script:coverImage) { ' | cover art: yes (' + $script:coverImage.Width + 'x' + $script:coverImage.Height + ')' } else { ' | cover art: no' })
     if ($game) {
         $r = Get-GameWindow
@@ -1662,7 +1662,7 @@ function Invoke-Chord([int]$Id) {
 if (-not $NoAutoInstall) { [void](Install-Prerequisite $script:playerKind) }
 elseif (-not (Test-PlayerInstalled $script:playerKind)) { Write-Log ('install: ' + $script:playerKind + ' is not on this machine and -NoAutoInstall was given') }
 
-Write-Log ("started; watching for '" + $script:gameNames + "', player '" + $(if ($PlayerProcess) { $PlayerProcess } else { 'the Windows media session' }) + "' via " + $script:playerKind + "; focus pause " + $(if ($PauseOnUnfocus) { 'on' } else { 'off' }) + "; chords " + $(if ([KeyChords]::Installed) { 'installed' } else { 'unavailable' }) + '; gamepad ' + $(if ([Gamepad]::Connected()) { 'connected' } else { 'not connected' }))
+Write-Log ("started; watching for '" + $script:gameNames + "', player '" + $(if ($PlayerProcess) { $PlayerProcess } else { 'YouTube Music' }) + "' via " + $script:playerKind + "; focus pause " + $(if ($PauseOnUnfocus) { 'on' } else { 'off' }) + "; chords " + $(if ([KeyChords]::Installed) { 'installed' } else { 'unavailable' }) + '; gamepad ' + $(if ([Gamepad]::Connected()) { 'connected' } else { 'not connected' }))
 
 # only one player should be making noise, so silence whichever one we are not
 # following (a switch between launches would otherwise leave both playing)

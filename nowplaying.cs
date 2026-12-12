@@ -5,7 +5,7 @@ using Windows.Storage.Streams;
 
 // nowplaying.exe [save.png] [app-id-filter] [--list]
 //
-// Reads the Windows media session and prints one line:
+// Reads the current media session and prints one line:
 //   title|artist|album|status|cover
 // cover is "saved" (written to the path given), "none" (no art), or "error: ...".
 //
