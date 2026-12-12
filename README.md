@@ -1,9 +1,9 @@
 # VI Music Overlay
 
-An overlay music player for PC games. It was built for the LARP, Xiaohu and CNF
-builds — and it works with any game you can name a process for. Pulls music and
-cover art from one of three players on Windows: Spotify, VLC, or a YouTube Music tab
-in a browser — the last one follows Windows Media Player too.
+An overlay music player for PC games. It was built for the LARP, Xiaohu, CNF and
+VODKA builds — and it works with any game you can name a process for. Pulls music
+and cover art from one of three players on Windows: Spotify, VLC, or a YouTube
+Music tab in a browser — the last one follows Windows Media Player too.
 See [The three players](#the-three-players).
 
 Basic controls work on your controller or keyboard, black background can be toggled
@@ -350,9 +350,9 @@ that nothing matched — no cover is shown rather than a wrong one.
 | `-NoAutoInstall` | Do not download a player that is missing; log which one it is instead. |
 
 Useful others: `-GameProcess <names>` (a list, e.g. `-GameProcess larp,cnf`; given,
-it replaces `games.txt` for that run — the default is the three builds above plus
-whatever `games.txt` lists), `-PlayerProcess <name>`, `-PauseOnUnfocus`,
-`-DrySeconds <n>`.
+it replaces `games.txt` for that run — the default is `larp`, `victory` and `cnf`
+plus whatever `games.txt` lists, which already adds the VODKA build),
+`-PlayerProcess <name>`, `-PauseOnUnfocus`, `-DrySeconds <n>`.
 
 To follow another game, add its process name to `games.txt` beside the script and
 restart the helper; no script edit is needed — see
